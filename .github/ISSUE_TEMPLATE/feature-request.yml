@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a new feature or improvement for PedalEditor.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like PedalEditor to do?
+      description: Describe the feature in your own words.
+      placeholder: e.g. "Let me reorder pads inside a song section by drag-and-drop."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does this matter to your rig?
+      description: Tell us how this would improve your workflow on stage or in the studio.
+      placeholder: e.g. "Mid-set I rearrange pads constantly and currently have to delete and re-add them."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds you've tried
+      description: Optional. How are you handling this today without the feature?
+    validations:
+      required: false

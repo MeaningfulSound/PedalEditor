@@ -1,0 +1,68 @@
+name: Pedal profile submission
+description: Submit a new pedal profile or hardware-confirm an existing one.
+title: "[Profile] "
+labels: ["profile"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing a profile! Profiles you've verified against your own hardware are the most valuable kind of contribution — they're how unsupported pedals become supported, and how existing profiles graduate from "documented" to "hardware-confirmed."
+  - type: input
+    id: pedal-name
+    attributes:
+      label: Pedal name
+      placeholder: e.g. Walrus Audio ACS1 mk1, Strymon BigSky
+    validations:
+      required: true
+  - type: input
+    id: manufacturer
+    attributes:
+      label: Manufacturer
+      placeholder: e.g. Walrus Audio, Strymon, Meris
+    validations:
+      required: true
+  - type: dropdown
+    id: submission-kind
+    attributes:
+      label: What kind of submission is this?
+      options:
+        - New profile for a pedal not yet supported
+        - Hardware confirmation / correction for an existing profile
+        - Additional information for an existing profile
+    validations:
+      required: true
+  - type: checkboxes
+    id: ownership
+    attributes:
+      label: Hardware confirmation
+      options:
+        - label: I own this pedal and have tested these MIDI mappings against the real hardware.
+          required: false
+        - label: I do not own this pedal — this is documented from the manual / community sources only.
+          required: false
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source documentation
+      description: Where did you get the MIDI / SysEx information? Links to manuals, manufacturer docs, or community threads.
+      placeholder: |
+        - Manual page 47-52
+        - Manufacturer SysEx spec (link)
+        - Forum thread (link)
+    validations:
+      required: false
+  - type: textarea
+    id: profile-json
+    attributes:
+      label: Profile JSON (if you have one)
+      description: Paste the profile JSON here, or describe the parameters and CCs in plain text and we'll build the JSON.
+      render: json
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      placeholder: Quirks, gotchas, firmware version, etc.
+    validations:
+      required: false
